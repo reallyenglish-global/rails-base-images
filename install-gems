@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+cd "$work"
+for manifest in "$@"; do
+  while read -r checksum file; do
+    curl -fsSL --proto =https --proto-redir =https --retry 4 "https://rubygems.org/downloads/$file" -o "$file"
+    printf '%s  %s\n' "$checksum" "$file" | sha256sum -c -
+    gem install --local --no-document --ignore-dependencies "$file"
+  done < "$manifest"
+done

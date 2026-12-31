@@ -1,0 +1,4 @@
+*
+!pins/
+!pins/*.sha256
+!install-gems
