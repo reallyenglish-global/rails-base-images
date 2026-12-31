@@ -2,7 +2,7 @@ FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809
 FROM node:24-trixie-slim@sha256:fc3d17e5f2086c620cceb5410af6a7b1e44e6e3079865fbd991101784c896fe6 AS node-gnu
 FROM ruby:4.1.0-alpine@sha256:f349524e251e49b841eb3211f59a7d817d1c500be936c122f6b7f8bed66508da AS alpine
 RUN apk add --no-cache libstdc++ libffi postgresql-libs tzdata
-FROM ruby:4.0.10-slim@sha256:a8dbaa17068941812c9eeee3cfccf8ee4e46ca862eb70edf12659bc261b49f57 AS slim
+FROM ruby:4.1.0-slim@sha256:3f3a5326879d9881702b780805a42d9b2865ba103564f66a60c7eb8adcfeac6a AS slim
 RUN apt-get update && apt-get install -y --no-install-recommends libpq5 libstdc++6 tzdata && rm -rf /var/lib/apt/lists/*
 
 FROM alpine AS compiler
